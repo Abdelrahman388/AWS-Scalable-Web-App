@@ -98,7 +98,7 @@ Everything is created in the AWS Management Console in `us-east-1`.
 2. Create the VPC, subnets, gateways, route tables, security groups and network ACLs.
 3. Create the RDS database and the EC2 IAM role.
 4. Request the certificate, then create the target group and load balancer.
-5. Put your GitHub username, database endpoint and secret ARN into a copy of [user-data.sh](user-data.sh), then create the launch template and Auto Scaling group.
+5. Put your GitHub username, database endpoint and secret ARN into a copy of [infra/user-data.sh](infra/user-data.sh), then create the launch template and Auto Scaling group.
 6. Set up CloudFront, the load balancer rules, WAF and the DNS records.
 7. Set up alarms, email alerts and the dashboard.
 
@@ -140,7 +140,7 @@ To be added after deployment.
 |---|---|
 | [app/](app/) | Next.js application |
 | [.github/workflows/](.github/workflows/) | Builds the app and publishes it as a release |
-| [user-data.sh](user-data.sh) | Installs and starts the app on each EC2 instance |
+| [infra/](infra/) | Installs and starts the app on each EC2 instance |
 | [diagrams/](diagrams/) | Architecture diagram (draw.io and PNG) |
 
 ## License
