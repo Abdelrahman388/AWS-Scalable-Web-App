@@ -1,0 +1,10 @@
+.env
+*.pem
+# Personal copy of the startup script with real values filled in
+user-data.local.sh
+
+# Next.js
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
