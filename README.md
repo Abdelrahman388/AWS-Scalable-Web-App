@@ -2,6 +2,8 @@
 
 **Pixel Wall** is one canvas that everyone paints together. It runs as a highly available web application on AWS, spread across two Availability Zones: CloudFront, WAF, an Application Load Balancer, an EC2 Auto Scaling group in private subnets and RDS MySQL Multi-AZ.
 
+**Live URL:** https://pixels.abdelrahman-sameh.com (up for 2 days at most, until 31 December 2026, due to cost)
+
 ## Table of contents
 
 - [Solution overview](#solution-overview)
@@ -122,7 +124,9 @@ These resources cost about $4–5 per day, so delete them after testing: CloudFr
 
 ## Screenshots
 
-To be added after deployment.
+The same wall open in two browser windows. The server list shows the two instances in service, one in each Availability Zone, and two that Auto Scaling has since removed.
+
+![Pixel Wall in two browser windows](screenshots/pixel-wall.png)
 
 ## Limitations and future improvements
 
@@ -142,6 +146,7 @@ To be added after deployment.
 | [.github/workflows/](.github/workflows/) | Builds the app and publishes it as a release |
 | [infra/](infra/) | Installs and starts the app on each EC2 instance |
 | [diagrams/](diagrams/) | Architecture diagram (draw.io and PNG) |
+| [screenshots/](screenshots/) | The running application |
 
 ## License
 
