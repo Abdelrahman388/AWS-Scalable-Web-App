@@ -1,0 +1,51 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0f141b;
+  color: #e6edf3;
+  font-family: system-ui, sans-serif;
+}
+
+main { max-width: 1060px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { margin: 0; font-size: 1.8rem; }
+h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #8b98a5; }
+header p { margin: .25rem 0 1.25rem; color: #8b98a5; }
+
+.alert { background: #4c1d1d; border: 1px solid #b42318; padding: .6rem .9rem; border-radius: 6px; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.5rem; align-items: start; }
+@media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+
+.board { position: relative; line-height: 0; }
+canvas { width: 100%; aspect-ratio: 1; image-rendering: pixelated; cursor: crosshair; touch-action: manipulation; }
+.cursor { position: absolute; pointer-events: none; outline: 2px solid #111; box-shadow: 0 0 0 4px #fff; }
+
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); gap: 6px; margin: .9rem 0; }
+.palette button { aspect-ratio: 1; border: 1px solid #3a4552; border-radius: 6px; cursor: pointer; }
+.palette button[aria-pressed="true"] { outline: 3px solid #ff9900; outline-offset: 2px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.toolbar button {
+  background: #1c2530; color: inherit; border: 1px solid #3a4552;
+  border-radius: 6px; padding: .5rem .9rem; cursor: pointer;
+}
+.toolbar button[aria-pressed="true"] { background: #ff9900; border-color: #ff9900; color: #111; }
+.status, .muted { color: #8b98a5; font-size: .85rem; }
+
+ul { list-style: none; margin: 0; padding: 0; }
+.servers li {
+  display: grid; grid-template-columns: 1fr auto; gap: .15rem .5rem;
+  background: #161d26; border-left: 4px solid; border-radius: 6px;
+  padding: .6rem .75rem; margin-bottom: .6rem; font-size: .85rem;
+}
+.servers li strong { overflow-wrap: anywhere; }
+.servers li.answered { background: #223044; }
+.servers li.gone { opacity: .45; }
+.outages li { font-size: .85rem; margin-bottom: .35rem; }
+
+/* Keep the whole wall and its colours on screen on wide displays. */
+@media (min-width: 801px) {
+  .layout { grid-template-columns: minmax(0, max(360px, calc(100vh - 260px))) 300px; justify-content: center; }
+}

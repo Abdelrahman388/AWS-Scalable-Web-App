@@ -1,0 +1,3 @@
+# Keep Linux line endings: a CRLF user-data.sh fails on EC2.
+* text=auto eol=lf
+*.png binary
